@@ -101,7 +101,7 @@ figure{margin:0;flex:0 0 min(74vw,300px);scroll-snap-align:center}figure img{wid
 .juego{display:flex;flex-direction:column;align-items:flex-start}
 .juego img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;border:3px solid color-mix(in srgb,var(--l) 40%,#fff);box-shadow:0 0 10px var(--l),0 0 36px -4px var(--l);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .juego:hover img{transform:translateY(-6px) scale(1.012);box-shadow:0 0 14px var(--l),0 0 60px var(--l)}
-.juego h3{font:clamp(24px,2.600vw,34px)/1.150 var(--d);margin-top:28px;color:color-mix(in srgb,var(--l) 40%,#fff);text-shadow:0 0 18px var(--l)}
+.juego h3{font:clamp(20px,2.150vw,28px)/1.150 var(--d);margin-top:28px;color:color-mix(in srgb,var(--l) 40%,#fff);text-shadow:0 0 18px var(--l)}
 .gen{font:700 20px/1.250 var(--t);margin:8px 0 10px}.juego>p:not(.gen,.acc){font-size:17px;max-width:56ch}.juego .acc{margin-top:auto;padding-top:22px}
 #escena{max-width:1240px;margin:44px auto 0;padding:0 var(--g)}
 .barra{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}.barra b{font:22px/1.200 var(--d)}

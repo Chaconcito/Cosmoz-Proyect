@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Cosmoz: cervecería en Zythos</title>
+<title>Cosmoz Brewing Adventure</title>
 <meta name="description" content="Juego cozy de construir un pueblo cervecero en el planeta Zythos, visto desde arriba en pixel art. Se dan órdenes a aldeanos alienígenas con oficios, niveles y ánimo: recolectan, levantan casas casilla por casilla, cultivan maltas y lúpulos, cocinan, elaboran 36 cervezas y atienden la barra. Simulador de colonia, sandbox de aldea y granja, en español e inglés.">
 <style>
 :root{--vw:1vw;--vh:1vh}
@@ -33,7 +33,8 @@ button.gold:hover{background:#e6bf6c}
 button:disabled{opacity:.45;cursor:default;transform:none}
 button.sm{min-height:36px;padding:6px 12px;font-size:19px}
 #title .logo{width:min(480px,calc(var(--vw)*82));height:auto;filter:drop-shadow(4px 4px 0 #5B3B80)}
-#title .tag{color:var(--oro);margin:10px 0 28px;font-size:19px;letter-spacing:.08em}
+#title .nm2{font-family:"Cosmoz Display","VT323",monospace;font-weight:400;font-size:min(43px,calc(var(--vw)*7.4));line-height:1;margin:12px 0 0;color:#f4c84a;text-shadow:3px 3px 0 #5B3B80;white-space:nowrap}html.compact #title .nm2{font-size:27px;margin-top:7px}
+html.compact #title .tag{margin:5px 0 12px!important}#title .tag{color:#d9cbe8;margin:12px 0 28px;font-size:19px;letter-spacing:.08em}
 .menu{display:flex;flex-direction:column;gap:14px;width:min(320px,calc(var(--vw)*86))}
 .menu button{font-size:24px;min-height:54px}
 /* paneles con marco doble */
@@ -245,7 +246,8 @@ html.rot .story{flex-direction:row}
 <canvas id="cv"></canvas>
 
 <div id="title" class="screen">
- <img class="logo" src="img/logo16.png" alt="Cosmoz">
+ <img class="logo" src="img/logocz.png" alt="Cosmoz">
+ <h1 class="nm2">Brewing Adventure</h1>
  <div class="tag" id="tTag">— CERVEZA ARTESANAL · ZYTHOS —</div>
  <div class="menu">
   <button id="bNew" class="gold"></button>

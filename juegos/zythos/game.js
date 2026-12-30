@@ -1082,9 +1082,9 @@ function mkGround(){const cv_=mkCanvas(MW_*TS,(MH_+3)*TS),c=cv_.getContext('2d')
  for(const [,x,y,col] of Object.values(STALL)){const X=x*TS-6,Y=y*TS+50,W=TS*4+12;pr(c,X,Y,W,46,shade(col,.55));pr(c,X+2,Y+2,W-4,42,col);pr(c,X+5,Y+5,W-10,36,shade(col,1.22));pr(c,X+8,Y+8,W-16,30,col);for(let i=0;i<W-24;i+=14){pr(c,X+13+i,Y+33,4,4,'#ffe9b0')}for(let i=0;i<W;i+=5){pr(c,X+i,Y+46,3,3,shade(col,.8))}}
  return cv_}
 // nebulosa, estrellas, planetas y rocas que pasan detrás de la plaza
-let NEB=null;function nebula(){const w=560,h=440,cv_=mkCanvas(w,h),c=cv_.getContext('2d');for(let y=0;y<h;y++)for(let x=0;x<w;x++){const e=Math.min(1,Math.min(x,w-x,y,h-y)/60),a=noise(x/72+5,y/50+2)*.65+noise(x/24,y/20+7)*.35,b=noise(x/90+30,y/60+20)*.7+noise(x/30+9,y/22)*.3;
+let NEB=null;function mkNeb(){const w=560,h=440,cv_=mkCanvas(w,h),c=cv_.getContext('2d');for(let y=0;y<h;y++)for(let x=0;x<w;x++){const e=Math.min(1,Math.min(x,w-x,y,h-y)/60),a=noise(x/72+5,y/50+2)*.65+noise(x/24,y/20+7)*.35,b=noise(x/90+30,y/60+20)*.7+noise(x/30+9,y/22)*.3;
  const q=(v,d)=>{const z=v*e+BAYER[(y&3)*4+(x&3)]*.1-.05;return z>d+.18?2:z>d+.07?1:z>d?0:-1},A=q(a,.5),B=q(b,.52);if(A>=0){c.fillStyle=['#22174a','#2e1d5c','#3f2872'][A];c.fillRect(x,y,1,1)}if(B>=0){c.fillStyle=['#1c234f','#1f3260','#254672'][B];c.fillRect(x,y,1,1)}}return cv_}
-function drawSpace(c,ox,oy,W,H,t){c.fillStyle='#1a1238';c.fillRect(0,0,W,H);if(!NEB)NEB=nebula();const k=3,cx=W/2-(ox+W/2-512)*.35,cy=H/2-(oy+H/2-384)*.35;c.drawImage(NEB,R0(cx-NEB.width*k/2),R0(cy-NEB.height*k/2),NEB.width*k,NEB.height*k);
+function drawSpace(c,ox,oy,W,H,t){c.fillStyle='#1a1238';c.fillRect(0,0,W,H);if(!NEB)NEB=mkNeb();const k=3,cx=W/2-(ox+W/2-512)*.35,cy=H/2-(oy+H/2-384)*.35;c.drawImage(NEB,R0(cx-NEB.width*k/2),R0(cy-NEB.height*k/2),NEB.width*k,NEB.height*k);
  const s=LS<1?3:1;for(let i=0;i<170;i++){const p=.15+(i%4)*.12,X=(((i*193.7-ox*p)%(W+20))+W+20)%(W+20)-10,Y=(((i*117.3+(i*i)%91-oy*p)%(H+20))+H+20)%(H+20)-10,tw=Math.sin(t*(1+i%3*.6)+i*1.7);if(i%23===0)spark(c,R0(X),R0(Y),'#fff3c4',tw>.2);else{const z=i%9===0?2*s:s;pr(c,X,Y,z,z,tw>.55?'#fff':i%5?'#a99bd8':'#8fe6e0')}}
  // planeta con anillo y dos lunas
  const P=(x,y,f)=>[R0(cx+(x-0)-(ox+W/2-512)*(f-.35)),R0(cy+y-(oy+H/2-384)*(f-.35))];
