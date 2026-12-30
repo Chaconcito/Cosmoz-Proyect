@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es-CO"><head><meta charset="utf-8">
+<title>Cosmoz Cerveza Artesanal</title>
+<meta name="description" content="Cosmoz, emprendimiento cervecero fundado en Envigado para todo el universo. Conoce las cervezas, su historia y la Aventura Cosmoz.">
+<meta property="og:title" content="Cosmoz Cerveza Artesanal">
+<meta property="og:description" content="Un viaje astral en cada sorbo.">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="img/icono.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="iso" viewBox="60 60 580 1040">
+ <g class="orb" fill="none" stroke="currentColor" stroke-width="7"><ellipse cx="350" cy="585" rx="165" ry="470" transform="rotate(22 350 585)"/><ellipse cx="350" cy="585" rx="165" ry="470" transform="rotate(-22 350 585)"/></g>
+ <path fill="currentColor" d="M400 95 455 178 425 315 212 585 290 662 352 594 392 668 303 782 112 612 345 300ZM296 1068 241 985 275 850 488 585 408 497 345 568 306 492 398 378 588 555 355 862Z"/>
+ <circle cx="105" cy="250" r="30" fill="currentColor"/><circle cx="595" cy="250" r="30" fill="currentColor"/>
+</symbol>
+<symbol id="star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 0c.7 6 3.500 9.300 10 10-6.500.7-9.300 4-10 10-.7-6-3.500-9.300-10-10 6.500-.7 9.300-4 10-10Z"/></symbol>
+</defs></svg>
+
+<header id="nav"><a class="logo" href="#inicio" aria-label="Cosmoz, inicio">COSMOZ</a>
+<nav aria-label="Principal"><a href="#cervezas">Historia</a><a href="#proceso">Proceso</a><a href="#aventura">Aventura</a><a href="#equipo">Equipo</a><a class="btn" href="#pedido">Pedir <b id="navn" hidden></b></a></nav></header>
+
+<fieldset class="elige" id="elige"><legend>Elige <span>tu cerveza</span></legend></fieldset>
+
+<main>
+<section id="inicio">
+ <canvas id="cielo" aria-hidden="true"></canvas>
+ <div class="hero">
+  <div class="txt"><h1>Un viaje astral en <span class="tubo">cada sorbo</span></h1>
+  <p class="sub"><strong>Somos un emprendimiento cervecero fundado en Envigado para todo el universo.</strong> Hacemos polas sin afán, con café orgánico, maracuyá y una que otra planta de otro mundo. Destapa una, mira para arriba y elige a qué galaxia te vas hoy.</p>
+  <p class="acc"><a class="btn oro" href="#cervezas">Conocer su historia</a><button type="button" class="btn" id="mas"></button></p></div>
+  <div class="nave">
+   <div class="bot" data-p="-.06" id="bothero"></div>
+   <p class="placa" aria-live="polite"><b id="pn"></b><span id="pe"></span></p>
+  </div>
+ </div>
+ <div class="horizonte" aria-hidden="true"></div>
+</section>
+
+<section id="cervezas"><div class="orbita" aria-hidden="true"><div><svg viewBox="0 0 1000 1000" fill="none" stroke="currentColor"><ellipse cx="500" cy="500" rx="490" ry="190" transform="rotate(28 500 500)"/><ellipse cx="500" cy="500" rx="490" ry="190" transform="rotate(-28 500 500)"/><g fill="currentColor"><circle cx="68" cy="270" r="13"/><circle cx="932" cy="270" r="13"/></g></svg></div></div>
+ <div class="w"><div class="foto"><span></span><div data-bot="0" id="bothist"></div></div>
+ <div><div id="ficha" aria-live="polite"></div>
+ <p class="salta"><button type="button" class="btn" id="ant" aria-label="Cerveza anterior">←</button><button type="button" class="btn" id="sig" aria-label="Cerveza siguiente">→</button><span id="sigue"></span></p></div></div></section>
+
+<section id="proceso"><div class="w">
+ <div class="vaso"><svg viewBox="0 0 320 500" role="img" aria-label="Vaso de cerveza que se llena a medida que bajas por la página"><defs><clipPath id="v"><path d="M62 30C78 92 40 140 40 206c0 78 56 122 104 132h32c48-10 104-54 104-132 0-66-38-114-22-176Z"/></clipPath><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop id="g1"/><stop offset="1" id="g2"/></linearGradient></defs>
+ <g clip-path="url(#v)"><rect x="30" y="20" width="260" height="330" fill="#f6f6f612"/><g id="liq"><rect x="20" y="0" width="280" height="340" fill="url(#g)"/><g id="bur" fill="#fff"></g><path id="esp" fill="#fff6e4" d="M0 14C14-8 38-10 54 4 66-16 98-18 112-2 128-20 160-18 170 0 186-16 214-16 226 0 242-14 270-12 280 2 296-8 316-4 330 12V34H0Z"/></g><path d="M66 60c-2 60-12 90-10 150" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".35"/></g>
+ <path d="M62 30C78 92 40 140 40 206c0 78 56 122 104 132 6 40 4 90-4 112-14 14-56 14-68 28h176c-12-14-54-14-68-28-8-22-10-72-4-112 48-10 104-54 104-132 0-66-38-114-22-176Z" fill="none" stroke="#f6f6f6" stroke-width="4" stroke-linejoin="round"/></svg></div>
+ <div><h2>Lo bueno se fermenta despacio</h2>
+ <p class="lead">Nuestra cerveza no pasa por el filtrado ni la pasteurización de la cerveza comercial. Así conserva más sabor.</p>
+ <h3 class="asi" id="asi"></h3>
+ <ol id="pasos" aria-live="polite"></ol></div>
+</div></section>
+
+<section id="pedido"><div class="w">
+ <div><h2>Arma tu pedido</h2><p class="lead">Elige tus polas y te abrimos WhatsApp con el mensaje escrito. Domicilio con pago contraentrega en Medellín.</p>
+ <ul id="lista"></ul></div>
+ <div class="ticket"><h3>Tu mensaje</h3><p id="msg" aria-live="polite"></p>
+ <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.800-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.6.800-.8 1-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 2.900 2.900 0 0 0-.9 2.200 5.100 5.100 0 0 0 1.100 2.700 11.600 11.600 0 0 0 4.500 3.900c1.600.7 2.300.8 3.100.6a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .2-1.200c-.1-.1-.3-.2-.5-.3Z"/></svg>Pedir por WhatsApp</a>
+ <p class="nota" id="aviso">Se abre el chat con este mensaje. Solo tienes que enviarlo.</p></div>
+</div></section>
+
+<section id="tripulacion"><div class="cab"><h2>Exploradores del sabor</h2><p>Etiquétanos en <a href="https://www.instagram.com/cosmoz.cerveceria/" target="_blank" rel="noopener">@cosmoz.cerveceria</a> y súmate al parche.</p></div>
+ <div class="fotos" tabindex="0" role="region" aria-label="Fotos de la comunidad">
+ <figure><img src="img/luces.webp" width="924" height="1152" loading="lazy" alt="Mano con una Eratis Red frente a luces navideñas en movimiento"><figcaption>A velocidad luz, en los alumbrados</figcaption></figure>
+ <figure><img src="img/brindis.webp" width="924" height="1152" loading="lazy" alt="Dos Eratis Red brindando frente a las montañas"><figcaption>Brindis con vista a la montaña</figcaption></figure>
+ <figure><img src="img/fogata.webp" width="657" height="1110" loading="lazy" alt="Helios en la mano frente a una fogata"><figcaption>Helios y fogata</figcaption></figure>
+ <figure><img src="img/sticker.webp" width="924" height="1152" loading="lazy" alt="Sticker de Eratis Red en un poste de Medellín"><figcaption>Hay stickers por la ciudad. ¿Ya encontraste el tuyo?</figcaption></figure></div></section>
+<section id="aventura"><div class="cab"><h2>Aventura Cosmoz</h2><p>Dos juegos y una sola misión: que ninguna galaxia se quede sin cerveza.</p></div>
+ <div class="juegos">
+  <article class="juego"><img src="img/juego-zythos.webp" width="1120" height="630" loading="lazy" alt="Pueblo en pixel art con una nave, un portal de piedra, una cama, una cocina y un alambique de cobre">
+   <h3>Cervecería en Zythos</h3><p class="gen">Construye tu pueblo cervecero</p><p>En una galaxia sedienta, la cerveza es un elixir que solo la humanidad sabe crear. Aterrizas en Zythos sin un solo crédito y con un búho llamado Orión como guía. Levanta una aldea, gánate a los aliens, cruza planetas con lagos de lava y convierte tu primera botella en leyenda.</p>
+   <p class="acc"><button type="button" class="btn oro" data-juego="zythos">Jugar aquí</button><a class="btn" href="juegos/zythos/" target="_blank" rel="noopener">Abrir en grande</a></p></article>
+  <article class="juego"><img src="img/juego-bloques.webp" width="1120" height="630" loading="lazy" alt="Astronauta de bloques frente a su nave y un portal morado en una pradera">
+   <h3>Planeta de bloques</h3><p class="gen">Explora y construye en 3D</p><p>Un planeta entero hecho de bloques, y lo único que tienes son tus manos. Pica la roca, alza tu base y plántales cara a los gorgojos. Más allá del portal esperan Áurea, Rubra y Umbra, con lo que falta para dominar 36 cervezas. El universo tiene sed: da el primer golpe.</p>
+   <p class="acc"><button type="button" class="btn oro" data-juego="bloques">Jugar aquí</button><a class="btn" href="juegos/bloques/" target="_blank" rel="noopener">Abrir en grande</a></p></article>
+ </div>
+ <div id="escena" hidden><p class="barra"><b id="titjuego"></b><button type="button" class="btn" id="cierra">Cerrar</button></p><div id="marco"></div></div></section>
+
+<section id="equipo"><h2>La tripulación Cosmoz</h2><p>Quienes hacen posible cada viaje.</p>
+ <ul>
+  <li><svg viewBox="0 0 240 260" aria-hidden="true" style="animation-delay:-0s"><g fill="none" stroke="#f6f6f6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#17151d" d="M28 256c2-34 22-54 54-60h76c32 6 52 26 54 60"/><path d="M82 226h76v30H82z"/><path fill="#17151d" d="M120 18c-54 0-90 38-90 90 0 44 26 82 60 92h60c34-10 60-48 60-92 0-52-36-90-90-90Z"/><path d="M30 92H18v40h15M210 92h12v40h-15"/></g><rect class="visor" x="52" y="56" width="136" height="108" rx="50"/><path d="M70 96c4-14 14-22 28-25" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/><text x="120" y="123" text-anchor="middle">JM</text><circle class="luz" cx="98" cy="241" r="5"/><circle class="luz" cx="120" cy="241" r="5"/><path d="M134 241h14" stroke="#f6f6f6" stroke-width="4" stroke-linecap="round"/></svg><h3>Jean Marco</h3></li>
+  <li><svg viewBox="0 0 240 260" aria-hidden="true" style="animation-delay:-2.3s"><g fill="none" stroke="#f6f6f6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#17151d" d="M28 256c2-34 22-54 54-60h76c32 6 52 26 54 60"/><path d="M82 226h76v30H82z"/><path fill="#17151d" d="M120 18c-54 0-90 38-90 90 0 44 26 82 60 92h60c34-10 60-48 60-92 0-52-36-90-90-90Z"/><path d="M30 92H18v40h15M210 92h12v40h-15"/></g><rect class="visor" x="52" y="56" width="136" height="108" rx="50"/><path d="M70 96c4-14 14-22 28-25" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/><text x="120" y="123" text-anchor="middle">PC</text><circle class="luz" cx="98" cy="241" r="5"/><circle class="luz" cx="120" cy="241" r="5"/><path d="M134 241h14" stroke="#f6f6f6" stroke-width="4" stroke-linecap="round"/></svg><h3>Paola Castaño</h3></li>
+  <li><svg viewBox="0 0 240 260" aria-hidden="true" style="animation-delay:-4.1s"><g fill="none" stroke="#f6f6f6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#17151d" d="M28 256c2-34 22-54 54-60h76c32 6 52 26 54 60"/><path d="M82 226h76v30H82z"/><path fill="#17151d" d="M120 18c-54 0-90 38-90 90 0 44 26 82 60 92h60c34-10 60-48 60-92 0-52-36-90-90-90Z"/><path d="M30 92H18v40h15M210 92h12v40h-15"/></g><rect class="visor" x="52" y="56" width="136" height="108" rx="50"/><path d="M70 96c4-14 14-22 28-25" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/><text x="120" y="123" text-anchor="middle">JP</text><circle class="luz" cx="98" cy="241" r="5"/><circle class="luz" cx="120" cy="241" r="5"/><path d="M134 241h14" stroke="#f6f6f6" stroke-width="4" stroke-linecap="round"/></svg><h3>Juan Pablo Chacón</h3></li>
+ </ul></section>
+</main>
+<footer><div class="w"><div class="gran">COSMOZ</div><p class="rot">Cerveza artesanal</p>
+<p class="ley">El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad.</p>
+<p><a href="https://www.instagram.com/cosmoz.cerveceria/" target="_blank" rel="noopener">Instagram @cosmoz.cerveceria</a> · Fundada en Envigado, Colombia</p></div></footer>
+<script src="pagina.js"></script>
+</body></html>

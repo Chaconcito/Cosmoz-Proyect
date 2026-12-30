@@ -1,0 +1,60 @@
+// Sombras del sol, nubes con volumen, partículas del aire, sombras de personajes y acabado de imagen (resplandor, rayos, color)
+'use strict';
+// calidad: 0 baja, 1 media, 2 alta
+const QN=[['Baja','Low'],['Media','Medium'],['Alta','High']];
+const FX={rt:null,ok:true,size:0,sh:null,shC:new THREE.OrthographicCamera(-76,76,76,-76,1,300),dir:new THREE.Vector3(9,9,9),cen:new THREE.Vector3(1e9,0,0),dirty:true,at:0,w:0,h:0,blobs:null,clouds:null,motes:null,bg:new THREE.Color('#fff'),bt:null,g:1,sc:1};
+const depthM=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,side:THREE.DoubleSide,uniforms:{map:U.map},vertexShader:'in vec4 pl;in vec4 uvf;out vec3 u;void main(){u=vec3(uvf.xy/128.,pl.w);gl_Position=projectionMatrix*modelViewMatrix*vec4(pl.xyz/256.,1.);}',fragmentShader:'precision highp float;precision highp sampler2DArray;in vec3 u;uniform sampler2DArray map;out vec4 o;void main(){if(texture(map,u).a<.5)discard;o=vec4(1.);}',polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:2});
+function shadowSetup(){const n=[1,1536,2560][S.q];if(FX.size===n)return;FX.size=n;if(FX.sh){FX.sh.depthTexture.dispose();FX.sh.dispose()}const d=new THREE.DepthTexture(n,n,THREE.UnsignedIntType);d.compareFunction=THREE.LessEqualCompare;d.minFilter=d.magFilter=THREE.LinearFilter;FX.sh=new THREE.WebGLRenderTarget(n,n,{depthTexture:d,depthBuffer:true,generateMipmaps:false});U.shT.value=d;U.shP.value=1/n;FX.dirty=true;R.setRenderTarget(FX.sh);R.clear();R.setRenderTarget(null)}
+const V1=new THREE.Vector3();
+function shadows(){shadowSetup();const on=S.q>0&&W&&!W.d.room&&U.sunC.value.r+U.sunC.value.b>.02;U.shK.value=on?1:0;
+ if(!on)return;
+ const now=performance.now(),cx=Math.round(P.x/8)*8,cz=Math.round(P.z/8)*8;const mv=FX.cen.x!==cx||FX.cen.z!==cz,sn=FX.dir.dot(U.sunD.value)<.99997;if(!mv&&!sn&&!(FX.dirty&&now-FX.at>220))return;
+ FX.at=now;FX.dirty=false;FX.cen.set(cx,34,cz);FX.dir.copy(U.sunD.value);const c=FX.shC;c.position.copy(FX.cen).addScaledVector(FX.dir,150);c.up.set(0,Math.abs(FX.dir.y)>.95?0:1,Math.abs(FX.dir.y)>.95?1:0);c.lookAt(FX.cen);c.updateMatrixWorld();U.shM.value.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);
+ const hid=[];for(const o of [...scene.children,...entG.children])if(o.visible&&o!==chunkG&&o!==entG&&o!==shipM){o.visible=false;hid.push(o)}for(const m of chunkG.children)if(m.nsh&&m.visible){m.visible=false;hid.push(m)}
+ scene.overrideMaterial=depthM;R.setRenderTarget(FX.sh);R.clear();R.render(scene,c);R.setRenderTarget(null);scene.overrideMaterial=null;for(const o of hid)o.visible=true}
+// ───────── acabado de imagen ─────────
+const qS=new THREE.Scene(),qC=new THREE.OrthographicCamera(-1,1,1,-1,0,1),qM=new THREE.Mesh(new THREE.PlaneGeometry(2,2),null);qM.frustumCulled=false;qS.add(qM);
+const pass=(f,u)=>new THREE.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'precision highp float;varying vec2 u;'+f});
+const pB=pass('uniform sampler2D a;uniform vec2 p;void main(){vec3 s=vec3(0.);for(int i=0;i<4;i++){vec2 q=vec2(i==0||i==3?-1.:1.,i<2?-1.:1.);vec3 c=min(texture2D(a,u+q*p).rgb,vec3(4.));float m=max(c.r,max(c.g,c.b));s+=c*smoothstep(.98,1.35,m);}gl_FragColor=vec4(s*.25,1.);}',{a:{value:null},p:{value:new THREE.Vector2()}});
+const pG2=pass('uniform sampler2D a;uniform vec2 p;void main(){vec3 s=texture2D(a,u).rgb*.227;s+=(texture2D(a,u+p*1.385).rgb+texture2D(a,u-p*1.385).rgb)*.316;s+=(texture2D(a,u+p*3.231).rgb+texture2D(a,u-p*3.231).rgb)*.07;gl_FragColor=vec4(s,1.);}',{a:{value:null},p:{value:new THREE.Vector2()}});
+const pR=pass('uniform sampler2D a;uniform vec2 s;void main(){vec2 d=(s-u)/26.;vec2 q=u;vec3 c=vec3(0.);float k=1.;for(int i=0;i<26;i++){q+=d;vec2 e=step(vec2(0.),q)*step(q,vec2(1.));c+=min(texture2D(a,q).rgb,vec3(2.))*k*e.x*e.y;k*=.94;}gl_FragColor=vec4(c/26.,1.);}',{a:{value:null},s:{value:new THREE.Vector2()}});
+const pF=pass(`uniform sampler2D a,b1,b2,b3,r;uniform float ray,bl,vig,sat;uniform vec3 rc;
+ vec3 tone(vec3 x){vec3 k=max(x-.82,0.);return min(x,.82)+.18*(1.-exp(-k/.3));}
+ void main(){vec3 c=texture2D(a,u).rgb;c+=(texture2D(b1,u).rgb*.4+texture2D(b2,u).rgb*.4+texture2D(b3,u).rgb*.45)*bl;c+=texture2D(r,u).rgb*rc*ray;float l=dot(c,vec3(.3,.55,.15));c=mix(vec3(l),c,sat);c=mix(c,c*c*(3.-2.*min(c,1.)),.13);c=tone(max(c,0.));vec2 v=u-.5;c*=1.-dot(v,v)*vig;c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl_FragColor=vec4(c,1.);}`,{a:{value:null},b1:{value:null},b2:{value:null},b3:{value:null},r:{value:null},ray:{value:0},bl:{value:.8},vig:{value:.34},sat:{value:1.07},rc:{value:new THREE.Color()}});
+function rts(w,h){const k=w+'x'+h+'q'+S.q;if(FX.k===k)return;FX.k=k;for(const t of FX.all||[])t.dispose();const T=THREE.HalfFloatType,mk2=(a,b,o={})=>new THREE.WebGLRenderTarget(Math.max(1,a|0),Math.max(1,b|0),{type:T,depthBuffer:false,generateMipmaps:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,...o});
+ FX.rt=mk2(w,h,{depthBuffer:true,samples:S.q>1?4:0});FX.b=[2,4,8].map(d=>[mk2(w/d/2,h/d/2),mk2(w/d/2,h/d/2)]);FX.r=mk2(w/4,h/4);FX.all=[FX.rt,FX.r,...FX.b.flat()]}
+function full(m,t){qM.material=m;R.setRenderTarget(t);R.render(qS,qC)}
+const SV=new THREE.Vector4();
+// dibuja un cuadro completo: cielo, mundo y mano
+function drawAll(hand){const post=S.q>0&&FX.ok;U.hdr.value=post?1:0;shadows();
+ skyC.fov=cam.fov;skyC.aspect=cam.aspect;skyC.updateProjectionMatrix();skyC.quaternion.copy(cam.quaternion);
+ if(post){R.getDrawingBufferSize(V1);rts(V1.x*FX.sc|0,V1.y*FX.sc|0);R.setRenderTarget(FX.rt)}else R.setRenderTarget(null);
+ R.clear();R.render(skyS,skyC);R.clearDepth();R.render(scene,cam);if(hand){R.clearDepth();R.render(handS,handC)}
+ if(!post)return;const w=FX.rt.width,h=FX.rt.height;
+ pB.uniforms.a.value=FX.rt.texture;pB.uniforms.p.value.set(1/w,1/h);full(pB,FX.b[0][0]);
+ // rayos de sol: solo si el sol está delante de la cámara
+ V1.copy(U.sunD.value).multiplyScalar(100).applyQuaternion(cam.quaternion.clone().invert());const fr=-V1.z/100;let ray=0;if(S.q>1&&fr>.15&&!W.d.room&&W.d.cyc){V1.applyMatrix4(skyC.projectionMatrix);pR.uniforms.s.value.set(V1.x*.5+.5,V1.y*.5+.5);pR.uniforms.a.value=FX.b[0][0].texture;full(pR,FX.r);ray=clamp((fr-.15)*2,0,1)*.95*(FX.sunUp||0)}
+ for(let i=0;i<3;i++){const [A,B]=FX.b[i];if(i){pG2.uniforms.a.value=FX.b[i-1][0].texture;pG2.uniforms.p.value.set(.5/A.width,0);full(pG2,A)}pG2.uniforms.a.value=A.texture;pG2.uniforms.p.value.set(1/A.width,0);full(pG2,B);pG2.uniforms.a.value=B.texture;pG2.uniforms.p.value.set(0,1/A.height);full(pG2,A)}
+ const f=pF.uniforms;f.a.value=FX.rt.texture;f.b1.value=FX.b[0][0].texture;f.b2.value=FX.b[1][0].texture;f.b3.value=FX.b[2][0].texture;f.r.value=FX.r.texture;f.ray.value=ray;f.rc.value.copy(U.sunC.value);f.bl.value=W&&W.d.room?.3:.8;full(pF,null)}
+// ───────── nubes de bloques ─────────
+const CLN=48,CLS=12;
+function makeClouds(){const N=new Noise(9),on=[];for(let j=0;j<CLN;j++)for(let i=0;i<CLN;i++){const f=(a,b)=>N.fbm(a/7.5,b/7.5,3),u=i/CLN,v=j/CLN,q=lerp(lerp(f(i,j),f(i-CLN,j),u),lerp(f(i,j-CLN),f(i-CLN,j-CLN),u),v);on.push(q>.075?q>.2?2:1:0)}
+ const P2=[],C=[],I=[];let n=0;const at=(i,j)=>on[((j%CLN)+CLN)%CLN*CLN+((i%CLN)+CLN)%CLN];for(let j=0;j<CLN*2;j++)for(let i=0;i<CLN*2;i++){const h=at(i,j);if(!h)continue;for(let f=0;f<6;f++){const nb=f===0?at(i+1,j):f===1?at(i-1,j):f===4?at(i,j+1):f===5?at(i,j-1):0;if(nb>=h)continue;const F=FC[f],lo=nb&&f!==2&&f!==3?5:0,H=h*5;for(let e=0;e<4;e++){const u=e===1||e===2?1:0,v=e>1?1:0,p=[0,1,2].map(k=>F[0][k]+F[1][k]*u+F[2][k]*v);P2.push((i-CLN+p[0])*CLS,p[1]?H:lo,(j-CLN+p[2])*CLS);const s=[.93,.93,1,.78,.88,.88][f];C.push(s)}I.push(n,n+1,n+2,n,n+2,n+3);n+=4}}
+ const g=new THREE.BufferGeometry();g.setIndex(I);g.setAttribute('position',new THREE.Float32BufferAttribute(P2,3));g.setAttribute('s',new THREE.Float32BufferAttribute(C,1));
+ const m=new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,uniforms:{c:{value:new THREE.Color()},sc:U.sunC,sd:U.sunD,op:{value:.9},fc:U.fogC},vertexShader:'attribute float s;varying float k;varying vec3 w;void main(){k=s;vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',fragmentShader:'varying float k;varying vec3 w;uniform vec3 c,sc,sd,fc;uniform float op;void main(){vec3 v=w-cameraPosition;float d=length(v.xz);float a=op*(1.-smoothstep(230.,470.,d));if(a<.01)discard;float g=pow(max(dot(normalize(v),sd),0.),5.);vec3 q=c*k+sc*g*.45;gl_FragColor=vec4(mix(q,fc,smoothstep(120.,470.,d)*.6),a);}'}));m.frustumCulled=false;m.renderOrder=1;FX.clouds=m;scene.add(m);cam.far=700}
+// ───────── motas de luz en el aire ─────────
+function makeMotes(){const n=260,r=rngOf(5),p=[],s=[];for(let i=0;i<n;i++){p.push(r()*44,r()*26,r()*44);s.push(r())}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('s',new THREE.Float32BufferAttribute(s,1));
+ const m=new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:U.t,c:{value:new THREE.Color('#fff')},n:{value:0},px:{value:600},hdr:U.hdr},vertexShader:'attribute float s;uniform float t,n,px;varying float a;void main(){vec3 L=vec3(44.,26.,44.);vec3 p=position+vec3(sin(t*.3+s*40.)*1.6+t*.12,t*(.1+s*.25)*(s>.5?1.:-1.),cos(t*.25+s*70.)*1.6);p=mod(p-cameraPosition,L)-L*.5+cameraPosition;vec4 v=viewMatrix*vec4(p,1.);float d=length(v.xyz);a=(s<n?1.:0.)*smoothstep(21.,13.,d)*smoothstep(.8,2.5,d)*(.55+.45*sin(t*(1.+s*2.)+s*90.));gl_Position=projectionMatrix*v;gl_PointSize=max(1.5,px*(.05+.05*fract(s*17.))/max(.1,-v.z));}',fragmentShader:'varying float a;uniform vec3 c;uniform float hdr;void main(){vec2 p=abs(gl_PointCoord-.5);float k=max(p.x,p.y)<.27?1.:.28;if(a<.02)discard;gl_FragColor=vec4(c*(1.+hdr*.7),a*k);}'}));m.frustumCulled=false;m.renderOrder=4;FX.motes=m;scene.add(m)}
+// ───────── sombra redonda bajo personajes ─────────
+const BM=new THREE.Matrix4();
+function makeBlobs(){const c=mk(16,16),x=c.getContext('2d');for(let j=0;j<16;j++)for(let i=0;i<16;i++){const d=Math.hypot(i-7.5,j-7.5);if(d<7.6){x.fillStyle=`rgba(10,6,24,${d<5?.42:.24})`;x.fillRect(i,j,1,1)}}const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);const m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),48);m.frustumCulled=false;m.renderOrder=1;FX.blobs=m;scene.add(m)}
+function updBlobs(){let n=0;const put=(x,y,z,w)=>{if(n>=48)return;const X=Math.floor(x),Z=Math.floor(z);for(let k=0;k<5;k++){const Y=Math.floor(y+.1)-k,b=W.get(X,Y,Z);if(SOLID[b]&&KIND[b]){const t=Y+COLH[b];if(t>y+.3)return;const s=w*(1-(y-t)/6);BM.makeScale(s,1,s);BM.setPosition(x,t+.012,z);FX.blobs.setMatrixAt(n++,BM);return}}};
+ for(const e of ents)if(!e.dead&&Math.abs(e.x-P.x)+Math.abs(e.z-P.z)<60)put(e.x,e.y,e.z,e.t==='drop'?.45:Math.max(.8,e.w*1.7));if(view)put(P.x,P.y,P.z,1);FX.blobs.count=n;FX.blobs.instanceMatrix.needsUpdate=true}
+function initFX(){try{const g=R.getContext();FX.ok=!!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float'))}catch(e){FX.ok=false}shadowSetup();makeClouds();makeMotes();makeBlobs()}
+// ───────── ajuste automático: si el equipo no alcanza, baja la calidad ─────────
+let aT=0,aN=0,aU=0,aL=0;
+// primero baja un poco la resolución interna y la sube si sobra; solo si no basta, baja la calidad
+function autoQ(raw){if(!S.qa||S.q===0||document.hidden||mode!=='play'||UI||raw>.5){aT=aN=0;return}aT+=raw;aN++;if(aT<3)return;const fps=aN/aT;aT=aN=0;
+ if(fps<42&&FX.sc>.7){FX.sc=FX.sc>.9?.82:.66;aU=0;aL++;return}
+ if(fps<34){S.q--;FX.sc=1;aL=0;if(S.q===0&&S.dist>6)S.dist=6;size();saveCfg();toast(_('Bajé la calidad gráfica a ','Graphics quality lowered to ')+tr(QN[S.q]).toLowerCase()+_(' para que el juego vaya fluido. Puedes cambiarla en Configuración.',' to keep the game smooth. You can change it in Settings.'));return}
+ if(fps>56&&FX.sc<1&&aL<3){if(++aU>3){FX.sc=FX.sc<.7?.82:1;aU=0}}else aU=0}
